@@ -1,0 +1,407 @@
+/* ── Base slide ─────────────────────────────────────── */
+.slide {
+  display: flex;
+  flex-direction: column;
+  padding: 2.5rem 4rem;
+  height: 100%;
+  overflow-y: auto;
+  animation: fadeSlide 0.45s cubic-bezier(0.4,0,0.2,1);
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Title slide ────────────────────────────────────── */
+.titleHuge {
+  font-size: 6rem;
+  font-weight: 800;
+  letter-spacing: -4px;
+  line-height: 1;
+  background: linear-gradient(135deg, #fff 30%, rgba(255,255,255,0.45));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.titleSub {
+  font-size: 1.15rem;
+  color: var(--text2);
+  margin-top: 0.6rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.tag {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text2);
+  padding: 0.35rem 1rem;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: border-color 0.2s;
+}
+
+.tag:hover {
+  border-color: rgba(255,255,255,0.2);
+}
+
+/* ── Slide heading ──────────────────────────────────── */
+.slideTitle {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+
+/* ── Timeline ───────────────────────────────────────── */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.timelineItem {
+  display: grid;
+  grid-template-columns: 70px 1px 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.55rem 0;
+  animation: slideIn 0.3s cubic-bezier(0.4,0,0.2,1) both;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.timelineYear {
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-align: right;
+  color: var(--text3);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.timelineDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  justify-self: center;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.timelineText {
+  color: var(--text2);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-weight: 400;
+}
+
+/* ── Concepts grid ──────────────────────────────────── */
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.875rem;
+  flex: 1;
+}
+
+.conceptCard {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: background 0.2s, border-color 0.2s, transform 0.25s;
+  backdrop-filter: blur(8px);
+}
+
+.conceptCard:hover {
+  background: rgba(255,255,255,0.055);
+  border-color: rgba(255,255,255,0.16);
+  transform: translateY(-2px);
+}
+
+.conceptIcon {
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  color: var(--accent);
+}
+
+.conceptTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.conceptDesc {
+  color: var(--text2);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  flex: 1;
+  font-weight: 400;
+}
+
+.conceptCode {
+  font-size: 0.7rem;
+  background: var(--code-bg);
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  color: rgba(41,151,255,0.9);
+  white-space: pre-wrap;
+  word-break: break-all;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ── Live demos ─────────────────────────────────────── */
+.demoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  flex: 1;
+}
+
+.demoBox {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.2s;
+}
+
+.demoBox:hover {
+  border-color: rgba(255,255,255,0.15);
+}
+
+.demoLabel {
+  font-size: 0.68rem;
+  color: var(--text3);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.demoBtn {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  border-radius: 980px;
+  padding: 0.45rem 1.25rem;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.demoBtn:hover {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+.demoBtn:active {
+  transform: scale(0.95);
+}
+
+.demoBtnSecondary {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  border-radius: 980px;
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-family: inherit;
+  font-weight: 500;
+}
+
+.demoBtnSecondary:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.demoInput {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.88rem;
+  font-family: inherit;
+  flex: 1;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.demoInput:focus {
+  border-color: rgba(41,151,255,0.5);
+  background: rgba(41,151,255,0.05);
+}
+
+/* ── Ecosystem ──────────────────────────────────────── */
+.ecoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.875rem;
+  flex: 1;
+}
+
+.ecoCard {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.ecoCard:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.13);
+}
+
+.ecoHeader {
+  font-weight: 600;
+  font-size: 0.72rem;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.ecoItem {
+  display: flex;
+  flex-direction: column;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.ecoItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ecoName {
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.ecoDesc {
+  font-size: 0.72rem;
+  color: var(--text3);
+  font-weight: 400;
+}
+
+/* ── Code block ─────────────────────────────────────── */
+.codeBlock {
+  background: var(--code-bg);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  font-size: 0.77rem;
+  line-height: 1.65;
+  overflow: auto;
+  max-height: 440px;
+  border-left: 2px solid;
+}
+
+.codeLine {
+  display: flex;
+  gap: 1rem;
+}
+
+.lineNum {
+  color: rgba(255,255,255,0.15);
+  min-width: 1.4rem;
+  text-align: right;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Why React stats ────────────────────────────────── */
+.statCard {
+  flex: 1;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s;
+}
+
+.statCard:hover {
+  background: rgba(255,255,255,0.055);
+}
+
+.statValue {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.3rem;
+}
+
+.statLabel {
+  font-size: 0.72rem;
+  color: var(--text3);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.proCard {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s;
+}
+
+.proCard:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.proIcon {
+  font-size: 1.35rem;
+}
+
+/* ── Outro ──────────────────────────────────────────── */
+.linkCard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  transition: background 0.2s, border-color 0.2s;
+  backdrop-filter: blur(8px);
+}
+
+.linkCard:hover {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.15);
+}
